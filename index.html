@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>LapakGo - Platform Live Tracking UMKM Keliling & Marketplace Digital</title>
+    <meta name="description" content="LapakGo membantu Anda menemukan pedagang keliling favorit secara real-time dengan fitur live tracking lokasi, notifikasi WhatsApp otomatis, dan menu digital untuk UMKM.">
+    <meta name="keywords" content="LapakGo, UMKM keliling, live tracking pedagang, marketplace keliling, tracking bakso, pedagang keliling indonesia">
+    <meta property="og:title" content="LapakGo - Platform Live Tracking UMKM Keliling">
+    <meta property="og:description" content="Temukan pedagang keliling terdekat secara real-time. Nikmati fitur notifikasi otomatis saat lapak favorit mendekati rumah Anda.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1513828583688-c52646db42da?auto=format&fit=crop&w=1200&q=80">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+            background-color: #f8fafc;
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #ff4e00 0%, #ec9f05 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #ff4e00 0%, #ec9f05 100%);
+        }
+        .premium-shadow {
+            box-shadow: 0 20px 40px -15px rgba(236, 159, 5, 0.3);
+        }
+        /* Floating WA Animation */
+        @keyframes pulse-wa {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(34, 197, 94, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+        }
+        .wa-floating {
+            animation: pulse-wa 2s infinite;
+        }
+    </style>
+</head>
+<script>
+function toggleMap() {
+    const map = document.getElementById("mapContainer");
+
+    if (map.style.display === "none") {
+        map.style.display = "block";
+    } else {
+        map.style.display = "none";
+    }
+}
+</script>
+<body class="text-slate-800 antialiased">
+
+    <nav class="sticky top-0 z-50 border-b border-slate-100 bg-white/80 backdrop-blur-md">
+        <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+            <a href="#" class="flex items-center gap-2 text-2xl font-extrabold tracking-tight text-slate-900">
+                <i class="fa-solid fa-map-location-dot text-orange-600"></i>
+                Lapak<span class="text-orange-600">Go</span>
+            </a>
+            
+            <div class="hidden items-center gap-8 font-medium text-slate-600 md:flex">
+                <a href="#peta" class="transition hover:text-orange-600">Eksplor Peta</a>
+                <a href="#favorit-section" class="transition hover:text-orange-600">Pedagang Favorit</a>
+                <a href="#pricing" class="transition hover:text-orange-600">Paket Harga</a>
+                <a href="#notifikasi" class="transition hover:text-orange-600">Uji Notifikasi</a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <a href="#favorit-section" class="relative flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 text-slate-700 transition hover:bg-orange-50 hover:text-orange-600">
+                    <i class="fa-solid fa-heart text-lg"></i>
+                    <span id="fav-count" class="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-orange-600 text-[11px] font-bold text-white">0</span>
+                </a>
+                <a href="https://wa.me/6282336512424?text=Halo%20LapakGo,%20saya%20ingin%20mendapatkan%20informasi%20lebih%20lanjut." target="_blank" class="hidden rounded-full bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800 sm:block">
+                    Hubungi Kami
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="relative overflow-hidden bg-white pt-16 pb-24">
+        <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-6 lg:grid-cols-2">
+            <div>
+                <span class="inline-flex items-center gap-2 rounded-full bg-orange-50 px-4 py-1.5 text-sm font-semibold text-orange-600">
+                    <span class="flex h-2 w-2 rounded-full bg-orange-500 animate-ping"></span>
+                    Solusi UMKM Keliling SaaS 2026
+                </span>
+                <h1 class="mt-6 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
+                    Jangan Lewatkan <br>
+                    <span class="gradient-text">Pedagang Keliling</span> <br>Langganan Anda!
+                </h1>
+                <p class="mt-6 text-lg leading-relaxed text-slate-600">
+                    LapakGo adalah aplikasi live tracking real-time berbasis peta pintar untuk memantau pergerakan gerobak kuliner dan UMKM keliling di sekitar pemukiman Anda.
+                </p>
+                <div class="mt-10 flex flex-wrap gap-4">
+                    <a href="#pricing" class="gradient-bg rounded-xl px-6 py-3.5 text-sm font-semibold text-white shadow-lg transition hover:opacity-95">
+                        Daftar Gratis Sekarang
+                    </a>
+                    <a href="#pricing" class="rounded-xl border border-slate-200 bg-white px-6 py-3.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">
+                        Coba Paket Premium
+                    </a>
+                </div>
+            </div>
+            <div class="relative lg:ml-4">
+                <div class="absolute -inset-1 rounded-2xl bg-gradient-to-r from-orange-500 to-amber-500 opacity-20 blur-xl"></div>
+                <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=80" alt="SaaS Dashboard Preview" class="relative rounded-2xl border border-slate-100 shadow-2xl">
+            </div>
+        </div>
+    </header>
+
+    <section class="border-y border-slate-100 bg-slate-50 py-12">
+        <div class="mx-auto max-w-7xl px-6">
+            <div class="grid grid-cols-1 gap-8 text-center sm:grid-cols-3">
+                <div class="space-y-2">
+                    <h2 class="text-4xl font-extrabold text-slate-900 sm:text-5xl" id="stat-umkm">1.200+</h2>
+                    <p class="text-sm font-semibold uppercase tracking-wider text-slate-500">UMKM Terdaftar</p>
+                </div>
+                <div class="space-y-2">
+                    <h2 class="text-4xl font-extrabold text-slate-900 sm:text-5xl" id="stat-users">15.000+</h2>
+                    <p class="text-sm font-semibold uppercase tracking-wider text-slate-500">Pengguna Aktif</p>
+                </div>
+                <div class="space-y-2">
+                    <h2 class="text-4xl font-extrabold text-slate-900 sm:text-5xl" id="stat-cities">50+</h2>
+                    <p class="text-sm font-semibold uppercase tracking-wider text-slate-500">Kota Terjangkau</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="peta" class="mx-auto max-w-7xl px-6 py-20">
+        <div class="text-center">
+            <h2 class="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Peta Radar Pedagang Sekitar Anda</h2>
+            <p class="mt-4 text-slate-600">Simulasi radar live tracking data pedagang yang aktif beroperasi hari ini.</p>
+        </div>
+<div class="mt-8 text-center">
+    <button onclick="toggleMap()"
+        class="gradient-bg rounded-xl px-6 py-3 text-white font-semibold">
+        Eksplor Peta
+    </button>
+
+    <div id="mapContainer" style="display:none; margin-top:20px;">
+        <img src="map-surabaya.png"
+             alt="Peta"
+             style="width:100%; max-width:1000px; border-radius:15px;">
+    </div>
+</div>
+        <div class="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3" id="pedagang-list">
+            </div>
+    </section>
+
+    <section id="favorit-section" class="bg-slate-900 px-6 py-20 text-white">
+        <div class="mx-auto max-w-7xl">
+            <div class="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+                <div>
+                    <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">Lapak Langganan Saya</h2>
+                    <p class="mt-2 text-slate-400">Daftar UMKM keliling yang Anda beri tanda hati ❤️ untuk dipantau secara khusus.</p>
+                </div>
+            </div>
+
+            <div class="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3" id="fav-pedagang-list">
+                <div class="col-span-full py-12 text-center text-slate-500" id="fav-empty-state">
+                    <i class="fa-regular fa-heart mb-4 text-5xl"></i>
+                    <p>Belum ada pedagang favorit yang Anda simpan.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="notifikasi" class="mx-auto max-w-4xl px-6 py-20 text-center">
+        <div class="rounded-3xl bg-orange-50 border border-orange-100 p-8 sm:p-12">
+            <i class="fa-solid fa-bell text-4xl text-orange-600 mb-4 animate-bounce"></i>
+            <h2 class="text-2xl font-bold text-slate-900 sm:text-3xl">Uji Notifikasi Dorong (Push Notification)</h2>
+            <p class="mx-auto mt-4 max-w-xl text-slate-600">
+                Gunakan tombol di bawah untuk mengaktifkan Web Notification API. Kami akan mengirimkan notifikasi simulasi saat pedagang favorit Anda mendekati radius koordinat rumah.
+            </p>
+            <div class="mt-8 flex flex-wrap justify-center gap-4">
+                <button onclick="requestAndTestNotification()" class="gradient-bg inline-flex items-center gap-2 rounded-xl px-6 py-3.5 text-sm font-semibold text-white shadow-md hover:opacity-95 cursor-pointer">
+                    <i class="fa-solid fa-satellite-dish"></i> Tes Notifikasi Lapak Terdekat
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section id="pricing" class="border-t border-slate-100 bg-slate-50 px-6 py-20">
+        <div class="mx-auto max-w-7xl">
+            <div class="text-center">
+                <h2 class="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Rencana Paket Harga Untuk Mitra UMKM</h2>
+                <p class="mt-4 text-slate-600">Tingkatkan omzet jualan keliling Anda dengan visualisasi teknologi modern.</p>
+            </div>
+
+            <div class="mx-auto mt-16 grid max-w-5xl grid-cols-1 gap-8 items-stretch md:grid-cols-2">
+                <div class="flex flex-col justify-between rounded-3xl border border-slate-200 bg-white p-8 shadow-sm transition-all duration-300 hover:scale-[1.02] hover:shadow-md">
+                    <div>
+                        <h3 class="text-xl font-bold text-slate-900">Paket Gratis (Basic)</h3>
+                        <p class="mt-2 text-sm text-slate-500">Sempurna untuk validasi awal lapak baru.</p>
+                        <div class="mt-6 flex items-baseline gap-1">
+                            <span class="text-4xl font-extrabold tracking-tight text-slate-900">Rp0</span>
+                            <span class="text-sm font-semibold text-slate-500">/selamanya</span>
+                        </div>
+                        <ul class="mt-8 space-y-4 text-sm text-slate-600">
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-circle-check text-emerald-500"></i> Live tracking peta dasar
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-circle-check text-emerald-500"></i> Halaman profil standar
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-circle-check text-emerald-500"></i> 1 QR Code Toko
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="mt-8">
+                        <a href="https://wa.me/6282336512424?text=Halo%20LapakGo,%20saya%20tertarik%20untuk%20mendaftar%20Paket%20Gratis%20Basic." target="_blank" class="block w-full rounded-xl bg-slate-100 py-3 text-center text-sm font-semibold text-slate-700 transition hover:bg-slate-200">
+                            Daftar Gratis Sekarang
+                        </a>
+                    </div>
+                </div>
+
+                <div class="relative flex flex-col justify-between rounded-3xl border-2 border-orange-500 bg-white p-8 shadow-xl premium-shadow transition-all duration-300 hover:scale-[1.02]">
+                    <span class="absolute -top-4 left-1/2 -translate-x-1/2 rounded-full bg-gradient-to-r from-orange-600 to-amber-500 px-4 py-1 text-xs font-bold text-white uppercase tracking-widest">
+                        Paling Populer
+                    </span>
+                    <div>
+                        <h3 class="text-xl font-bold text-slate-900">Paket Premium (Pro)</h3>
+                        <p class="mt-2 text-sm text-slate-500">Optimal untuk menjangkau radius pasar lebih luas.</p>
+                        <div class="mt-6 flex items-baseline gap-1">
+                            <span class="text-4xl font-extrabold tracking-tight text-slate-900">Rp15.000</span>
+                            <span class="text-sm font-semibold text-slate-500">/bulan</span>
+                        </div>
+                        <ul class="mt-8 space-y-4 text-sm text-slate-600">
+                            <li class="flex items-center gap-3 font-semibold text-slate-900">
+                                <i class="fa-solid fa-circle-check text-orange-500"></i> Notifikasi WhatsApp Otomatis ke Pelanggan
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-circle-check text-orange-500"></i> Upload menu digital hingga 20 item
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-circle-check text-orange-500"></i> Prioritas pin khusus di peta radar
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-circle-check text-orange-500"></i> Statistik pengunjung analitik
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-circle-check text-orange-500"></i> QR Code Premium Kustom
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="mt-8">
+                        <a href="https://wa.me/6282336512424?text=Halo%20LapakGo,%20saya%20mau%20berlangganan%20Paket%20Premium%20Pro%20yang%2015rb%20per%20bulan." target="_blank" class="gradient-bg block w-full rounded-xl py-3 text-center text-sm font-semibold text-white shadow-md transition hover:opacity-90">
+                            Coba Paket Premium
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="border-t border-slate-100 bg-white py-12 text-center text-sm text-slate-500">
+        <div class="mx-auto max-w-7xl px-6 space-y-4">
+            <p class="font-bold text-slate-800">LapakGo Platform © 2026. Hak Cipta Dilindungi.</p>
+            <p>Didesain khusus untuk digitalisasi ekosistem UMKM keliling Indonesia agar lebih efisien dan modern.</p>
+            <div class="flex justify-center gap-6 pt-2">
+                <a href="https://wa.me/6282336512424" target="_blank" class="hover:text-orange-600"><i class="fa-solid fa-phone"></i> Hubungi CS</a>
+                <a href="#" class="hover:text-orange-600">Syarat & Ketentuan</a>
+                <a href="#" class="hover:text-orange-600">Kebijakan Privasi</a>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/6282336512424?text=Halo%20LapakGo,%20saya%20ingin%20mendapatkan%20informasi%20lebih%20lanjut." 
+       target="_blank" 
+       class="wa-floating fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-green-500 text-white shadow-2xl transition-transform hover:scale-110"
+       title="Hubungi LapakGo via WhatsApp">
+        <i class="fa-brands fa-whatsapp text-3xl"></i>
+    </a>
+
+    <script>
+        // Data Demo Pedagang (Mock Database)
+        const dataPedagang = [
+            { id: 1, nama: "Bakso Pak Wito", kategori: "Makanan", jarak: "500 meter", status: "Bergerak", ikon: "🍲" },
+            { id: 2, nama: "Siomay Bandung Kang Cecep", kategori: "Jajanan", jarak: "1.2 km", status: "Mangkal", ikon: "🥟" },
+            { id: 3, nama: "Es Cendol Dawet Ayu", kategori: "Minuman", jarak: "300 meter", status: "Bergerak", ikon: "🥤" },
+            { id: 4, nama: "Sate Ayam Madura Cak Malik", kategori: "Makanan", jarak: "2.5 km", status: "Mangkal", ikon: "🍢" },
+            { id: 5, nama: "Martabak Bangka Manis", kategori: "Makanan", jarak: "800 meter", status: "Bergerak", ikon: "🥞" }
+        ];
+
+        // Inisialisasi awal saat halaman dimuat
+        document.addEventListener("DOMContentLoaded", () => {
+            renderPedagang();
+            updateFavoritUI();
+        });
+
+        // Merender data pedagang ke grid katalog radar
+        function renderPedagang() {
+            const container = document.getElementById("pedagang-list");
+            const favorites = getFavoritesFromStorage();
+            container.innerHTML = "";
+
+            dataPedagang.forEach(p => {
+                const isFav = favorites.includes(p.id);
+                const heartClass = isFav ? "fa-solid text-red-500" : "fa-regular text-slate-400";
+                
+                container.innerHTML += `
+                    <div class="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm transition hover:shadow-md">
+                        <div class="flex items-start justify-between">
+                            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-orange-50 text-2xl">
+                                ${p.ikon}
+                            </div>
+                            <button onclick="toggleFavorit(${p.id})" class="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-slate-50 transition hover:bg-red-50 group">
+                                <i class="${heartClass} fa-heart transition group-hover:scale-110"></i>
+                            </button>
+                        </div>
+                        <h3 class="mt-4 text-lg font-bold text-slate-900">${p.nama}</h3>
+                        <p class="text-xs font-semibold text-orange-600 uppercase tracking-wide mt-1">${p.kategori}</p>
+                        
+                        <div class="mt-6 flex items-center justify-between border-t border-slate-50 pt-4 text-sm text-slate-600">
+                            <span class="flex items-center gap-1.5">
+                                <i class="fa-solid fa-location-dot text-slate-400"></i> ${p.jarak}
+                            </span>
+                            <span class="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium ${p.status === 'Bergerak' ? 'bg-amber-50 text-amber-700' : 'bg-emerald-50 text-emerald-700'}">
+                                <span class="h-1.5 w-1.5 rounded-full ${p.status === 'Bergerak' ? 'bg-amber-500 animate-pulse
